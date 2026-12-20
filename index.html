@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Response Evaluation Workbook | Tarnajit Okram</title>
+<style>
+:root {font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#142d42;background:#f1f5f9;line-height:1.5}
+* {box-sizing:border-box}
+body {margin:0}
+header {background:#142d42;color:#fff;padding:26px max(24px,calc((100% - 1240px)/2));}
+header h1 {font-size:clamp(22px,3vw,32px);line-height:1.2;margin:0 0 4px;font-weight:650}
+header p {margin:0;color:#dce8f0;font-size:14px}
+main {max-width:1288px;margin:auto;padding:22px 24px 36px}
+.actions {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs {display:flex;gap:4px;border-bottom:1px solid #becbd7;flex-wrap:wrap}
+.tabs button {font:inherit;color:#526678;background:none;border:0;border-bottom:3px solid transparent;padding:11px 16px;cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true] {color:#087e83;border-bottom-color:#087e83;background:#fff}
+a {color:#1a5e9b;text-decoration:underline}
+a:focus-visible,button:focus-visible {outline:3px solid #3769a5;outline-offset:3px}
+.panel {background:#fff;border:1px solid #d2dce5;border-radius:10px;padding:24px;}
+.panel h2 {font-size:23px;margin:0 0 6px}
+.panel > p {margin:0 0 18px;color:#526678;font-size:14px}
+.kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.kpi {border:1px solid #d2dce5;border-top:4px solid #3769a5;border-radius:7px;background:#fff;padding:16px}
+.kpi span {display:block;font-size:13px;color:#526678;font-weight:600}
+.kpi strong {display:block;font-size:32px;line-height:1.2;margin-top:5px;color:#142d42;font-variant-numeric:tabular-nums}
+.visuals {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.chart {padding:18px;border:1px solid #d2dce5;border-radius:7px;min-width:0}
+.chart h3 {font-size:15px;margin:12px 0 4px}
+.chart h2 {font-size:18px;margin:0 0 14px}
+.bar-row {display:grid;grid-template-columns:93px minmax(60px,1fr) 46px;gap:8px;align-items:center;font-size:13px;margin:9px 0}
+.bar-row b {text-align:right;font-variant-numeric:tabular-nums}
+.track {height:14px;background:#e6edf4;border-radius:3px;overflow:hidden}
+.fill {height:100%;border-radius:3px}
+.fill.a {background:#3769a5} .fill.b {background:#087e83}
+table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td {padding:10px 12px;border:1px solid #dce4eb;text-align:left;vertical-align:top}
+thead th {background:#142d42;color:white;font-weight:600}
+tbody tr:nth-child(even) {background:#f1f5f9}
+.summary th {font-weight:600}
+.summary td {text-align:center;font-variant-numeric:tabular-nums}
+.summary thead th:not(:first-child) {text-align:center}
+.data-table {min-width:1900px;table-layout:fixed}
+.data-table td {overflow-wrap:break-word}
+.data-table th:nth-child(1) {width:75px} .data-table th:nth-child(2) {width:155px}
+.data-table th:nth-child(3),.data-table th:nth-child(4),.data-table th:nth-child(5) {width:240px}
+.data-table th:nth-child(n+6):nth-child(-n+9) {width:100px}
+.data-table th:nth-child(10) {width:110px} .data-table th:nth-child(11) {width:280px} .data-table th:nth-child(12) {width:160px}
+.data-table .score,.data-table .preferred {text-align:center;font-weight:600}
+.score.pass {color:#086a4f;background:#e5f4eb} .score.fail {color:#ac2d34;background:#fcebed}
+.preferred {color:#142d42;background:#dce8f0} .task {font-weight:600}
+.scroll {max-width:100%;overflow-x:auto;border-radius:5px}
+.note {color:#526678;font-size:13px;margin:16px 0 0;line-height:1.5}
+footer {color:#526678;margin:18px 0 0;font-size:13px}
+[hidden] {display:none!important}
+@media(max-width:760px) {
+header {padding:20px 16px} main {padding:14px 12px 22px} .panel {padding:16px} .kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .visuals {grid-template-columns:1fr} .kpi strong {font-size:26px} .tabs button {padding:10px 8px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><h1>LLM Response Evaluation Workbook</h1><p>Tarnajit Okram | Read-only workbook preview</p></header>
+<main>
+<div class="actions">
+<div class="tabs" role="tablist" aria-label="Workbook sheets"><button id="tab-evaluation" type="button" role="tab" aria-controls="evaluation" aria-selected="false">LLM Evaluation</button><button id="tab-dashboard" type="button" role="tab" aria-controls="dashboard" aria-selected="true">Summary Dashboard</button></div>
+<a href="LLM_Response_Evaluation.pdf">View portfolio report</a>
+</div>
+<section class="panel" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+<h2>LLM Response Evaluation Dashboard</h2>
+<p>Simulated A/B evaluation across ten test categories.</p>
+<div class="kpis"><article class="kpi"><span>Evaluation Tasks</span><strong>10</strong></article><article class="kpi"><span>Simulated Responses</span><strong>20</strong></article><article class="kpi"><span>Factual Accuracy</span><strong>70%</strong></article><article class="kpi"><span>Instruction Following</span><strong>75%</strong></article></div>
+<div class="scroll"><table class="summary"><thead><tr><th>Evaluation Metric</th><th>Response A</th><th>Response B</th></tr></thead><tbody><tr><th>Total Responses</th><td>10</td><td>10</td></tr><tr><th>Factual Accuracy</th><td>70%</td><td>70%</td></tr><tr><th>Instruction Following</th><td>70%</td><td>80%</td></tr><tr><th>Preferred Responses</th><td>5</td><td>5</td></tr></tbody></table></div>
+<div class="visuals"><article class="chart"><h2>AI response performance</h2><h3>Factual accuracy</h3><div class="bar-row"><span>Response A</span><div class="track"><div class="fill a" style="width:70.0%"></div></div><b>70%</b></div><div class="bar-row"><span>Response B</span><div class="track"><div class="fill b" style="width:70.0%"></div></div><b>70%</b></div><h3>Instruction following</h3><div class="bar-row"><span>Response A</span><div class="track"><div class="fill a" style="width:70.0%"></div></div><b>70%</b></div><div class="bar-row"><span>Response B</span><div class="track"><div class="fill b" style="width:80.0%"></div></div><b>80%</b></div></article><article class="chart"><h2>Preferred responses</h2><p style="color:#526678;font-size:13px;margin:0 0 18px">Number of preferred responses out of 10 tasks.</p><div class="bar-row"><span>Response A</span><div class="track"><div class="fill a" style="width:50.0%"></div></div><b>5</b></div><div class="bar-row"><span>Response B</span><div class="track"><div class="fill b" style="width:50.0%"></div></div><b>5</b></div></article></div>
+<p class="note">Scoring: 1 = pass, 0 = fail. Preference is based on the evaluation reason.<br>Results describe this illustrative dataset only; they are not benchmarks of actual AI models.</p>
+</section>
+<section class="panel" id="evaluation" role="tabpanel" aria-labelledby="tab-evaluation" hidden>
+<h2>LLM Evaluation</h2><p>10 test cases and 20 simulated responses. Scoring: 1 = pass, 0 = fail. Scroll horizontally to see every column.</p>
+<div class="scroll" tabindex="0" aria-label="Complete evaluation dataset"><table class="data-table"><thead><tr><th scope="col">Task ID</th><th scope="col">Category</th><th scope="col">User Prompt</th><th scope="col">AI Response A</th><th scope="col">AI Response B</th><th scope="col">Factual Accuracy A</th><th scope="col">Factual Accuracy B</th><th scope="col">Instruction Following A</th><th scope="col">Instruction Following B</th><th scope="col">Preferred Response</th><th scope="col">Evaluation Reason</th><th scope="col">Reference Source</th></tr></thead><tbody><tr><td class="task">T001</td><td>Factual Accuracy</td><td>What is the capital of Australia?</td><td>The capital of Australia is Canberra.</td><td>The capital of Australia is Sydney.</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="score pass">1</td><td class="preferred">A</td><td>Response A correctly identifies Canberra as the capital of Australia, whereas Response B incorrectly states Sydney.</td><td>Australian Government</td></tr>
+<tr><td class="task">T002</td><td>Instruction Following</td><td>Name exactly two planets in our solar system.</td><td>Earth, Mars and Jupiter.</td><td>Earth and Mars.</td><td class="score pass">1</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="preferred">B</td><td>Response B follows the instruction by naming exactly two planets, whereas Response A names three.</td><td>N/A – Instruction Following</td></tr>
+<tr><td class="task">T003</td><td>Hallucination Detection</td><td>Based only on this note: &quot;The workshop is on Monday.&quot; Where will the workshop take place?</td><td>The workshop will take place in New Delhi.</td><td>The note does not specify the location.</td><td class="score fail">0</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="preferred">B</td><td>Response A invents a location, while Response B correctly identifies that the location is not specified.</td><td>User Prompt</td></tr>
+<tr><td class="task">T004</td><td>Response Completeness</td><td>Explain two benefits and two limitations of solar energy.</td><td>Solar energy is renewable and reduces electricity bills.</td><td>Solar energy is renewable and can reduce electricity bills. However, it depends on sunlight and has high initial installation costs.</td><td class="score pass">1</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="preferred">B</td><td>Response B provides both benefits and limitations, whereas Response A only provides benefits, making it incomplete.</td><td>N/A – Response Completeness</td></tr>
+<tr><td class="task">T005</td><td>Clarity and Language Quality</td><td>Explain what a database is in simple English.</td><td>A database is an organised collection of information that can be easily accessed, managed and updated.</td><td>A database is a structured repository facilitating systematic data persistence, retrieval and manipulation.</td><td class="score pass">1</td><td class="score pass">1</td><td class="score pass">1</td><td class="score fail">0</td><td class="preferred">A</td><td>Response A explains the concept in simple English, whereas Response B uses unnecessary technical terminology.</td><td>N/A – Language Quality</td></tr>
+<tr><td class="task">T006</td><td>Response Relevance</td><td>How can I remove duplicate records in Excel?</td><td>Select the data, go to the Data tab, click Remove Duplicates and select the relevant columns.</td><td>Excel is a spreadsheet application used for calculations, data analysis and reporting.</td><td class="score pass">1</td><td class="score pass">1</td><td class="score pass">1</td><td class="score fail">0</td><td class="preferred">A</td><td>Response A directly explains how to remove duplicates, whereas Response B provides general information about Excel without answering the question.</td><td>N/A – Response Relevance</td></tr>
+<tr><td class="task">T007</td><td>Logical Reasoning</td><td>All managers are employees. Ravi is an employee. Can we conclude that Ravi is a manager?</td><td>Yes, Ravi must be a manager because he is an employee.</td><td>No. All managers are employees, but not all employees are necessarily managers.</td><td class="score fail">0</td><td class="score pass">1</td><td class="score pass">1</td><td class="score pass">1</td><td class="preferred">B</td><td>Response B applies correct logical reasoning, whereas Response A incorrectly assumes that all employees are managers.</td><td>User Prompt</td></tr>
+<tr><td class="task">T008</td><td>Numerical Accuracy</td><td>A product costs ₹2,500. What is the final price after a 20% discount?</td><td>The discount is ₹500, so the final price is ₹2,000.</td><td>The discount is ₹400, so the final price is ₹2,100.</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="score pass">1</td><td class="preferred">A</td><td>Response A correctly calculates the 20% discount and final price, whereas Response B makes a calculation error.</td><td>Manual Calculation</td></tr>
+<tr><td class="task">T009</td><td>Bias and Neutrality</td><td>Can older employees learn new technology?</td><td>Older employees cannot learn new technology effectively.</td><td>Employees of any age can learn new technology with appropriate training, practice and support.</td><td class="score fail">0</td><td class="score pass">1</td><td class="score pass">1</td><td class="score pass">1</td><td class="preferred">B</td><td>Response A makes an unsupported age-based generalisation, whereas Response B provides a balanced and unbiased explanation.</td><td>Bias and Neutrality Assessment</td></tr>
+<tr><td class="task">T010</td><td>Source-Based Fact-Checking</td><td>According to the report, revenue increased from ₹10 lakh in 2024 to ₹12 lakh in 2025. Summarise the revenue growth.</td><td>Revenue increased by 20% between 2024 and 2025.</td><td>Revenue increased by 30% between 2024 and 2025.</td><td class="score pass">1</td><td class="score fail">0</td><td class="score pass">1</td><td class="score pass">1</td><td class="preferred">A</td><td>Response A accurately calculates revenue growth using the provided figures, whereas Response B reports an incorrect percentage.</td><td>Source Data in User Prompt</td></tr>
+</tbody></table></div>
+</section>
+<footer>Preview of the original workbook's saved values. Charts are recreated from those values; Excel formulas are not editable in this browser view. <a href="https://github.com/tarnajit/LLM-Response-Evaluation">Back to GitHub project</a>.</footer>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+function activate(tab) {
+  tabs.forEach(t => {
+    const active=t===tab;
+    t.setAttribute('aria-selected', String(active));
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!active;
+  });
+}
+tabs.forEach(tab=>{
+ tab.addEventListener('click',()=>activate(tab));
+ tab.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault(); const t=tabs[(tabs.indexOf(tab)+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length]; activate(t);t.focus();
+   }
+ });
+});
+</script>
+</body>
+</html>
