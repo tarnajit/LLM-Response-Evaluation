@@ -27,7 +27,7 @@ An independent portfolio project comparing AI responses based on accuracy, instr
 
 ## Project Deliverables
 - [View Portfolio Report](LLM_Response_Evaluation.pdf)
-- [Excel Dataset and Dashboard](LLM_Response_Evaluation_Completed.xlsx)
+- [View Excel Dataset and Dashboard](https://tarnajit.github.io/LLM-Response-Evaluation/)
 
 ## Author
 Tarnajit Okram | Data Analyst & AI Data Annotator
